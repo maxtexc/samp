@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Launcher oficial personalizable para servidores SA-MP y open.mp con actualizaciones automáticas y verificación de archivos."
+    />
+    <title>TuServidor RP — Launcher</title>
+    <link rel="icon" type="image/jpeg" href="/assets/logo-BOYv0c0c.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-rRsRBEu3.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CN6EouaK.css">
+  </head>
+  <body>
+    <div id="app" class="launcher-shell">
+      <!-- Custom Frameless Titlebar -->
+      <header class="titlebar" data-tauri-drag-region>
+        <div class="brand" data-tauri-drag-region>
+          <img id="brand-logo" class="brand-logo" alt="Logo del launcher" />
+          <div class="brand-meta" data-tauri-drag-region>
+            <span id="brand-name" class="brand-name">TU SERVIDOR</span>
+            <span id="brand-sub" class="brand-sub">ROLEPLAY</span>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <button class="nav-tab is-active" data-view="play" id="tab-play" type="button">
+            Jugar
+          </button>
+          <button class="nav-tab" data-view="servers" id="tab-servers" type="button">
+            Servidores
+          </button>
+          <button class="nav-tab" data-view="news" id="tab-news" type="button">
+            Novedades
+          </button>
+          <button class="nav-tab" data-view="settings" id="tab-settings" type="button">
+            Ajustes
+          </button>
+        </nav>
+
+        <div class="window-controls">
+          <div class="social-strip" id="social-links" aria-label="Enlaces de la comunidad"></div>
+          <span class="divider-v" aria-hidden="true"></span>
+          <button class="win-btn" id="win-min" type="button" title="Minimizar" aria-label="Minimizar">
+            <svg viewBox="0 0 12 12" width="12" height="12"><rect x="2" y="5.5" width="8" height="1.2" rx="0.6" fill="currentColor"/></svg>
+          </button>
+          <button class="win-btn" id="win-max" type="button" title="Maximizar" aria-label="Maximizar">
+            <svg viewBox="0 0 12 12" width="12" height="12"><rect x="2" y="2" width="8" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </button>
+          <button class="win-btn win-btn--close" id="win-close" type="button" title="Cerrar" aria-label="Cerrar">
+            <svg viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Viewport -->
+      <main class="viewport">
+        <!-- View: Jugar -->
+        <section class="view view--play is-active" id="view-play" aria-label="Inicio y lanzamiento">
+          <div class="hero-backdrop" id="hero-backdrop"></div>
+          <div class="hero-vignette" aria-hidden="true"></div>
+
+          <div class="play-content">
+            <div class="hero-copy">
+              <div class="hero-eyebrow">
+                <span class="status-dot" id="hero-status-dot"></span>
+                <span id="hero-status-text">Consultando servidor...</span>
+                <span class="eyebrow-sep">•</span>
+                <span id="hero-server-tag">ROLEPLAY</span>
+              </div>
+
+              <h1 id="hero-title" class="hero-title">TU SERVIDOR #1</h1>
+              <p id="hero-description" class="hero-desc">
+                Los Santos, San Fierro y Las Venturas con modelos exclusivos, facciones activas y economía equilibrada.
+              </p>
+
+              <div class="hero-metrics">
+                <div class="metric">
+                  <span class="metric-label">JUGADORES</span>
+                  <span class="metric-value" id="hero-players">-- / --</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">PING</span>
+                  <span class="metric-value" id="hero-ping">-- ms</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">MODO</span>
+                  <span class="metric-value" id="hero-mode">Roleplay</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-label">VERSIÓN</span>
+                  <span class="metric-value" id="hero-version">0.3.7</span>
+                </div>
+              </div>
+
+              <button class="hero-news-peek" id="hero-news-peek" type="button">
+                <span class="peek-tag">NUEVO</span>
+                <span class="peek-text" id="hero-news-title">Cargando novedades...</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+
+            <!-- 1-click Server Selector -->
+            <div class="server-picker-wrap">
+              <div class="picker-header">
+                <span class="picker-label">SELECCIONAR SERVIDOR</span>
+                <button class="text-btn" id="btn-refresh-hero" type="button">
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M13.2 8a5.2 5.2 0 1 1-1.52-3.68M13.2 2.8v2.6h-2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Actualizar
+                </button>
+              </div>
+              <div class="server-picker" id="server-picker"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Launch & Update Dock -->
+          <div class="launch-dock">
+            <div class="dock-field">
+              <label class="dock-label" for="input-nickname">NOMBRE DE JUGADOR</label>
+              <div class="nick-input-wrap">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none"><circle cx="8" cy="5.2" r="2.7" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 13.5c.6-2.6 2.6-4.1 5.2-4.1s4.6 1.5 5.2 4.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                <input
+                  id="input-nickname"
+                  type="text"
+                  maxlength="24"
+                  spellcheck="false"
+                  autocomplete="off"
+                  placeholder="Nombre_Apellido"
+                />
+              </div>
+            </div>
+
+            <div class="dock-status" id="dock-status">
+              <div class="status-top-row">
+                <span class="status-phase" id="status-phase">Listo para conectar</span>
+                <span class="status-detail" id="status-detail">Paquete verificado</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progress-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div class="dock-actions">
+              <button class="btn-secondary" id="btn-verify" type="button" title="Verificar y reparar archivos del juego">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none"><path d="M8 1.8l5 2v4c0 3.2-2.1 5.4-5 6.4-2.9-1-5-3.2-5-6.4v-4l5-2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.8 8.1l1.5 1.5 3-3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Reparar
+              </button>
+              <button class="btn-play" id="btn-play" type="button">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M4.2 2.8l9 5.2-9 5.2V2.8z"/></svg>
+                <span id="btn-play-label">JUGAR</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Servidores -->
+        <section class="view view--page" id="view-servers" aria-label="Lista de servidores">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">SERVIDORES</h2>
+              <p class="page-sub">Elige tu ciudad y conéctate en un solo clic.</p>
+            </div>
+            <button class="btn-secondary" id="btn-refresh-servers" type="button">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="M13.2 8a5.2 5.2 0 1 1-1.52-3.68M13.2 2.8v2.6h-2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Actualizar estados
+            </button>
+          </div>
+          <div class="servers-list" id="servers-list"></div>
+        </section>
+
+        <!-- View: Novedades -->
+        <section class="view view--page" id="view-news" aria-label="Novedades y parches">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">NOVEDADES</h2>
+              <p class="page-sub">Últimas actualizaciones, vehículos, sistemas y eventos de la comunidad.</p>
+            </div>
+            <button class="btn-secondary" id="btn-refresh-news" type="button">Recargar</button>
+          </div>
+          <div class="news-grid" id="news-grid"></div>
+        </section>
+
+        <!-- View: Ajustes -->
+        <section class="view view--page" id="view-settings" aria-label="Ajustes del launcher">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">AJUSTES</h2>
+              <p class="page-sub">Configura tu ruta de GTA San Andreas, mods opcionales y apariencia.</p>
+            </div>
+            <span class="version-chip" id="settings-version-chip">v1.0.0</span>
+          </div>
+
+          <div class="settings-grid">
+            <div class="settings-panel">
+              <h3 class="panel-title">Instalación del juego</h3>
+              <p class="panel-desc">Selecciona la carpeta donde están <code>gta_sa.exe</code> y <code>samp.exe</code>.</p>
+
+              <div class="path-row">
+                <input
+                  id="input-gta-path"
+                  class="text-input"
+                  type="text"
+                  placeholder="C:\Juegos\GTA San Andreas"
+                />
+                <button class="btn-secondary" id="btn-browse-gta" type="button">Examinar</button>
+              </div>
+
+              <div class="file-checks" id="file-checks">
+                <span class="check-item" id="check-gta-exe">gta_sa.exe</span>
+                <span class="check-item" id="check-samp-exe">samp.exe</span>
+              </div>
+
+              <div class="panel-actions">
+                <button class="btn-ghost" id="btn-autodetect" type="button">Autodetectar registro</button>
+                <button class="btn-ghost" id="btn-open-folder" type="button">Abrir carpeta</button>
+              </div>
+            </div>
+
+            <div class="settings-panel">
+              <h3 class="panel-title">Contenido exclusivo</h3>
+              <p class="panel-desc">Elige qué paquetes opcionales descargará y verificará el launcher.</p>
+              <div class="toggle-list" id="mod-toggles"></div>
+            </div>
+
+            <div class="settings-panel">
+              <h3 class="panel-title">Personalización de color</h3>
+              <p class="panel-desc">Cambia el acento visual en vivo (puedes fijarlo en <code>launcher.config.js</code>).</p>
+              <div class="accent-swatches" id="accent-swatches"></div>
+            </div>
+
+            <div class="settings-panel">
+              <h3 class="panel-title">Mantenimiento</h3>
+              <p class="panel-desc">Opciones rápidas de reparación y verificación contra el servidor de archivos.</p>
+              <label class="switch-row">
+                <div>
+                  <span class="switch-title">Verificar antes de jugar</span>
+                  <span class="switch-sub">Comprueba integridad SHA-256 automáticamente al pulsar Jugar</span>
+                </div>
+                <input type="checkbox" id="toggle-auto-verify" class="switch-input" />
+                <span class="switch-ui" aria-hidden="true"></span>
+              </label>
+              <div class="panel-actions">
+                <button class="btn-secondary" id="btn-settings-verify" type="button">Verificar archivos ahora</button>
+                <button class="btn-ghost" id="btn-reset-settings" type="button">Restablecer ajustes</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Toast Notifications -->
+      <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    </div>
+
+  </body>
+</html>
